@@ -1,1 +1,15 @@
-/.venv
+# Build binaries
+/bastion
+*.exe
+
+# Environment files
+.env
+
+# IDE
+.vscode/
+.idea/
+/.venv/
+
+# OS
+.DS_Store
+Thumbs.db
