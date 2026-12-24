@@ -2,10 +2,12 @@ package coordinator
 
 import (
 	"sync"
+	"time"
 )
 
 type AgentInfo struct {
 	AgentId string
+	LastHeartbeat time.Time
 	Cpu     int32
 	Gpu     int32
 	Ram     int32

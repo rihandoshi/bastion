@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"time"
 
 	pb "bastion/proto"
 
@@ -43,6 +44,7 @@ func (s *Server) RegisterAgent(ctx context.Context, req *pb.RegisterAgentRequest
 		Cpu:     req.Cpu,
 		Gpu:     req.Gpu,
 		Ram:     req.Ram,
+		LastHeartbeat: time.Now(),
 	}
 
 	s.agentRegistry.AddAgent(agentInfo)
