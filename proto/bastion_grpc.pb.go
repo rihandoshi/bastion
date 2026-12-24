@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	Coordinator_RegisterAgent_FullMethodName = "/bastion.Coordinator/RegisterAgent"
+	Coordinator_HeartBeat_FullMethodName     = "/bastion.Coordinator/HeartBeat"
 )
 
 // CoordinatorClient is the client API for Coordinator service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CoordinatorClient interface {
 	RegisterAgent(ctx context.Context, in *RegisterAgentRequest, opts ...grpc.CallOption) (*RegisterAgentResponse, error)
+	HeartBeat(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[HeartBeatRequest, HeartBeatResponse], error)
 }
 
 type coordinatorClient struct {
@@ -47,11 +49,25 @@ func (c *coordinatorClient) RegisterAgent(ctx context.Context, in *RegisterAgent
 	return out, nil
 }
 
+func (c *coordinatorClient) HeartBeat(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[HeartBeatRequest, HeartBeatResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Coordinator_ServiceDesc.Streams[0], Coordinator_HeartBeat_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[HeartBeatRequest, HeartBeatResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Coordinator_HeartBeatClient = grpc.BidiStreamingClient[HeartBeatRequest, HeartBeatResponse]
+
 // CoordinatorServer is the server API for Coordinator service.
 // All implementations must embed UnimplementedCoordinatorServer
 // for forward compatibility.
 type CoordinatorServer interface {
 	RegisterAgent(context.Context, *RegisterAgentRequest) (*RegisterAgentResponse, error)
+	HeartBeat(grpc.BidiStreamingServer[HeartBeatRequest, HeartBeatResponse]) error
 	mustEmbedUnimplementedCoordinatorServer()
 }
 
@@ -64,6 +80,9 @@ type UnimplementedCoordinatorServer struct{}
 
 func (UnimplementedCoordinatorServer) RegisterAgent(context.Context, *RegisterAgentRequest) (*RegisterAgentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RegisterAgent not implemented")
+}
+func (UnimplementedCoordinatorServer) HeartBeat(grpc.BidiStreamingServer[HeartBeatRequest, HeartBeatResponse]) error {
+	return status.Error(codes.Unimplemented, "method HeartBeat not implemented")
 }
 func (UnimplementedCoordinatorServer) mustEmbedUnimplementedCoordinatorServer() {}
 func (UnimplementedCoordinatorServer) testEmbeddedByValue()                     {}
@@ -104,6 +123,13 @@ func _Coordinator_RegisterAgent_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Coordinator_HeartBeat_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(CoordinatorServer).HeartBeat(&grpc.GenericServerStream[HeartBeatRequest, HeartBeatResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Coordinator_HeartBeatServer = grpc.BidiStreamingServer[HeartBeatRequest, HeartBeatResponse]
+
 // Coordinator_ServiceDesc is the grpc.ServiceDesc for Coordinator service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -116,6 +142,13 @@ var Coordinator_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Coordinator_RegisterAgent_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "HeartBeat",
+			Handler:       _Coordinator_HeartBeat_Handler,
+			ServerStreams: true,
+			ClientStreams: true,
+		},
+	},
 	Metadata: "proto/bastion.proto",
 }

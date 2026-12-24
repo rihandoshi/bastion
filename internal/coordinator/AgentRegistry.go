@@ -46,3 +46,15 @@ func (ar *AgentRegistry) ListAgents() []AgentInfo {
 	}
 	return agents
 }
+
+func (ar *AgentRegistry) UpdateHeartbeat(agentId string) bool {
+	ar.mu.Lock()
+	defer ar.mu.Unlock()
+	if agent, exists := ar.agents[agentId]; exists {
+		agent.LastHeartbeat = time.Now()
+		ar.agents[agentId] = agent
+		return true
+	} else { 
+		return false
+	} 
+}

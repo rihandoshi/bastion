@@ -141,6 +141,94 @@ func (x *RegisterAgentResponse) GetMessage() string {
 	return ""
 }
 
+type HeartBeatRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AgentId       string                 `protobuf:"bytes,1,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HeartBeatRequest) Reset() {
+	*x = HeartBeatRequest{}
+	mi := &file_proto_bastion_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HeartBeatRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HeartBeatRequest) ProtoMessage() {}
+
+func (x *HeartBeatRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HeartBeatRequest.ProtoReflect.Descriptor instead.
+func (*HeartBeatRequest) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *HeartBeatRequest) GetAgentId() string {
+	if x != nil {
+		return x.AgentId
+	}
+	return ""
+}
+
+type HeartBeatResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ack           bool                   `protobuf:"varint,1,opt,name=ack,proto3" json:"ack,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HeartBeatResponse) Reset() {
+	*x = HeartBeatResponse{}
+	mi := &file_proto_bastion_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HeartBeatResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HeartBeatResponse) ProtoMessage() {}
+
+func (x *HeartBeatResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HeartBeatResponse.ProtoReflect.Descriptor instead.
+func (*HeartBeatResponse) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *HeartBeatResponse) GetAck() bool {
+	if x != nil {
+		return x.Ack
+	}
+	return false
+}
+
 var File_proto_bastion_proto protoreflect.FileDescriptor
 
 const file_proto_bastion_proto_rawDesc = "" +
@@ -153,9 +241,14 @@ const file_proto_bastion_proto_rawDesc = "" +
 	"\x03gpu\x18\x04 \x01(\x05R\x03gpu\"K\n" +
 	"\x15RegisterAgentResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage2]\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"-\n" +
+	"\x10HeartBeatRequest\x12\x19\n" +
+	"\bagent_id\x18\x01 \x01(\tR\aagentId\"%\n" +
+	"\x11HeartBeatResponse\x12\x10\n" +
+	"\x03ack\x18\x01 \x01(\bR\x03ack2\xa5\x01\n" +
 	"\vCoordinator\x12N\n" +
-	"\rRegisterAgent\x12\x1d.bastion.RegisterAgentRequest\x1a\x1e.bastion.RegisterAgentResponseB\x15Z\x13bastion/proto;protob\x06proto3"
+	"\rRegisterAgent\x12\x1d.bastion.RegisterAgentRequest\x1a\x1e.bastion.RegisterAgentResponse\x12F\n" +
+	"\tHeartBeat\x12\x19.bastion.HeartBeatRequest\x1a\x1a.bastion.HeartBeatResponse(\x010\x01B\x15Z\x13bastion/proto;protob\x06proto3"
 
 var (
 	file_proto_bastion_proto_rawDescOnce sync.Once
@@ -169,16 +262,20 @@ func file_proto_bastion_proto_rawDescGZIP() []byte {
 	return file_proto_bastion_proto_rawDescData
 }
 
-var file_proto_bastion_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_proto_bastion_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_proto_bastion_proto_goTypes = []any{
 	(*RegisterAgentRequest)(nil),  // 0: bastion.RegisterAgentRequest
 	(*RegisterAgentResponse)(nil), // 1: bastion.RegisterAgentResponse
+	(*HeartBeatRequest)(nil),      // 2: bastion.HeartBeatRequest
+	(*HeartBeatResponse)(nil),     // 3: bastion.HeartBeatResponse
 }
 var file_proto_bastion_proto_depIdxs = []int32{
 	0, // 0: bastion.Coordinator.RegisterAgent:input_type -> bastion.RegisterAgentRequest
-	1, // 1: bastion.Coordinator.RegisterAgent:output_type -> bastion.RegisterAgentResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: bastion.Coordinator.HeartBeat:input_type -> bastion.HeartBeatRequest
+	1, // 2: bastion.Coordinator.RegisterAgent:output_type -> bastion.RegisterAgentResponse
+	3, // 3: bastion.Coordinator.HeartBeat:output_type -> bastion.HeartBeatResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -195,7 +292,7 @@ func file_proto_bastion_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_bastion_proto_rawDesc), len(file_proto_bastion_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

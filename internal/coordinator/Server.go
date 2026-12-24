@@ -3,6 +3,7 @@ package coordinator
 import (
 	"context"
 	"fmt"
+	"io"
 	"net"
 	"time"
 
@@ -40,10 +41,10 @@ func (s *Server) RegisterAgent(ctx context.Context, req *pb.RegisterAgentRequest
 	fmt.Println("Agent registered:", req.AgentId)
 
 	agentInfo := AgentInfo{
-		AgentId: req.AgentId,
-		Cpu:     req.Cpu,
-		Gpu:     req.Gpu,
-		Ram:     req.Ram,
+		AgentId:       req.AgentId,
+		Cpu:           req.Cpu,
+		Gpu:           req.Gpu,
+		Ram:           req.Ram,
 		LastHeartbeat: time.Now(),
 	}
 
@@ -53,4 +54,28 @@ func (s *Server) RegisterAgent(ctx context.Context, req *pb.RegisterAgentRequest
 		Success: true,
 		Message: "Agent registered successfully",
 	}, nil
+}
+
+func (s *Server) HeartBeat(stream pb.Coordinator_HeartBeatServer) error {
+
+	for {
+		req, err := stream.Recv()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+
+		found := s.agentRegistry.UpdateHeartbeat(req.AgentId)
+
+		err2 := stream.Send(&pb.HeartBeatResponse{
+			Ack: found,
+		})
+
+		if err2 != nil {
+			return err2
+		}
+
+	}
 }
