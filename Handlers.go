@@ -21,7 +21,7 @@ func (nm *NodeManager) getNodes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	if err := json.NewEncoder(w).Encode(nm.nodes); err != nil {
+	if err := json.NewEncoder(w).Encode(nm.listNodes()); err != nil {
 		fmt.Println("JSON encoding error:", err)
 	}
 }
@@ -43,7 +43,6 @@ func (nm *NodeManager) AddNode(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	err = json.NewEncoder(w).Encode(node)
 	if err := json.NewEncoder(w).Encode(node); err != nil {
 		fmt.Println("JSON encoding error:", err)
 	}
