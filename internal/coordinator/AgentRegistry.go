@@ -1,0 +1,46 @@
+package coordinator
+
+import (
+	"sync"
+)
+
+type AgentInfo struct {
+	AgentId string
+	Cpu     int32
+	Gpu     int32
+	Ram     int32
+}
+
+type AgentRegistry struct {
+	agents map[string]AgentInfo
+	mu     sync.RWMutex
+}
+
+func NewAgentRegistry() *AgentRegistry {
+	return &AgentRegistry{
+		agents: make(map[string]AgentInfo),
+	}
+}
+
+func (ar *AgentRegistry) AddAgent(agent AgentInfo) {
+	ar.mu.Lock()
+	defer ar.mu.Unlock()
+	ar.agents[agent.AgentId] = agent
+}
+
+func (ar *AgentRegistry) GetAgent(agentId string) (AgentInfo, bool) {
+	ar.mu.RLock()
+	defer ar.mu.RUnlock()
+	agent, exists := ar.agents[agentId]
+	return agent, exists
+}
+
+func (ar *AgentRegistry) ListAgents() []AgentInfo {
+	ar.mu.RLock()
+	defer ar.mu.RUnlock()
+	agents := make([]AgentInfo, 0, len(ar.agents))
+	for _, agent := range ar.agents {
+		agents = append(agents, agent)
+	}
+	return agents
+}

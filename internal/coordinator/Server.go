@@ -12,12 +12,14 @@ import (
 
 type Server struct {
 	pb.UnimplementedCoordinatorServer
-	grpcServer *grpc.Server
+	grpcServer    *grpc.Server
+	agentRegistry *AgentRegistry
 }
 
 func NewServer() *Server {
 	return &Server{
-		grpcServer: grpc.NewServer(),
+		grpcServer:    grpc.NewServer(),
+		agentRegistry: NewAgentRegistry(),
 	}
 }
 
@@ -36,6 +38,15 @@ func (s *Server) Start(port string) error {
 func (s *Server) RegisterAgent(ctx context.Context, req *pb.RegisterAgentRequest) (*pb.RegisterAgentResponse, error) {
 	fmt.Println("Agent registered:", req.AgentId)
 
+	agentInfo := AgentInfo{
+		AgentId: req.AgentId,
+		Cpu:     req.Cpu,
+		Gpu:     req.Gpu,
+		Ram:     req.Ram,
+	}
+
+	s.agentRegistry.AddAgent(agentInfo)
+	fmt.Println("Registered agents:", s.agentRegistry.ListAgents())
 	return &pb.RegisterAgentResponse{
 		Success: true,
 		Message: "Agent registered successfully",
