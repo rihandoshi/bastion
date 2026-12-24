@@ -1,0 +1,22 @@
+
+syntax = "proto3";
+
+package bastion;
+
+option go_package = "bastion/proto;proto";
+
+service Coordinator {
+    rpc RegisterAgent (RegisterAgentRequest) returns (RegisterAgentResponse);
+}
+
+message RegisterAgentRequest {
+    string agent_id = 1;
+    int32 cpu = 2;
+    int32 ram = 3;
+    int32 gpu = 4;
+}
+
+message RegisterAgentResponse {
+    bool success = 1;
+    string message = 2;
+}
