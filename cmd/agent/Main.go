@@ -11,7 +11,7 @@ func main() {
 		Gpu:     2,
 		Ram:     16,
 	}
-	err := agent.RegisterWithCoordinator("localhost:50051")
+	err := agent.Start("localhost:50051")
 	if err != nil {
 		panic(err)
 	}
