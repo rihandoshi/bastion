@@ -1,16 +1,25 @@
 package coordinator
 
 import (
+	"fmt"
 	"sync"
 	"time"
 )
 
+type AgentStatus string
+
+const (
+	Active  AgentStatus = "ACTIVE"
+	Suspect AgentStatus = "SUSPECT"
+)
+
 type AgentInfo struct {
-	AgentId string
+	AgentId       string
 	LastHeartbeat time.Time
-	Cpu     int32
-	Gpu     int32
-	Ram     int32
+	Status        AgentStatus
+	Cpu           int32
+	Gpu           int32
+	Ram           int32
 }
 
 type AgentRegistry struct {
@@ -52,9 +61,22 @@ func (ar *AgentRegistry) UpdateHeartbeat(agentId string) bool {
 	defer ar.mu.Unlock()
 	if agent, exists := ar.agents[agentId]; exists {
 		agent.LastHeartbeat = time.Now()
+		agent.Status = Active
 		ar.agents[agentId] = agent
 		return true
-	} else { 
+	} else {
 		return false
-	} 
+	}
+}
+
+func (ar *AgentRegistry) DetectInactiveAgents(timeout time.Duration) {
+	ar.mu.Lock()
+	defer ar.mu.Unlock()
+	for agentId, agent := range ar.agents {
+		if agent.Status == Active && time.Since(agent.LastHeartbeat) > timeout {
+			agent.Status = Suspect
+			ar.agents[agentId] = agent
+			fmt.Printf("Agent %s is now suspect due to inactivity\n", agentId)
+		}
+	}
 }
