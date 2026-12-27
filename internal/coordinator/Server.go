@@ -30,7 +30,7 @@ func (s *Server) Start(port string) error {
 	if err != nil {
 		return fmt.Errorf("failed to listen: %w", err)
 	}
-
+	go s.MonitorAgents()
 	pb.RegisterCoordinatorServer(s.grpcServer, s)
 	fmt.Println("Coordinator listening on port", port)
 
@@ -77,6 +77,15 @@ func (s *Server) HeartBeat(stream pb.Coordinator_HeartBeatServer) error {
 		if err2 != nil {
 			return err2
 		}
+
+	}
+}
+
+func (s *Server) MonitorAgents() {
+	ticker := time.NewTicker(2 * time.Second)
+	defer ticker.Stop()
+	for range ticker.C {
+		s.agentRegistry.DetectInactiveAgents(10 * time.Second)
 
 	}
 }
