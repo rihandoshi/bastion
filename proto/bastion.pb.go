@@ -229,6 +229,302 @@ func (x *HeartBeatResponse) GetAck() bool {
 	return false
 }
 
+type SubmitJobRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserName      string                 `protobuf:"bytes,1,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	Image         string                 `protobuf:"bytes,2,opt,name=image,proto3" json:"image,omitempty"`
+	Command       []string               `protobuf:"bytes,3,rep,name=command,proto3" json:"command,omitempty"`
+	Cpu           int32                  `protobuf:"varint,4,opt,name=cpu,proto3" json:"cpu,omitempty"`
+	Ram           int32                  `protobuf:"varint,5,opt,name=ram,proto3" json:"ram,omitempty"`
+	Gpu           int32                  `protobuf:"varint,6,opt,name=gpu,proto3" json:"gpu,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitJobRequest) Reset() {
+	*x = SubmitJobRequest{}
+	mi := &file_proto_bastion_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitJobRequest) ProtoMessage() {}
+
+func (x *SubmitJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitJobRequest.ProtoReflect.Descriptor instead.
+func (*SubmitJobRequest) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *SubmitJobRequest) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *SubmitJobRequest) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *SubmitJobRequest) GetCommand() []string {
+	if x != nil {
+		return x.Command
+	}
+	return nil
+}
+
+func (x *SubmitJobRequest) GetCpu() int32 {
+	if x != nil {
+		return x.Cpu
+	}
+	return 0
+}
+
+func (x *SubmitJobRequest) GetRam() int32 {
+	if x != nil {
+		return x.Ram
+	}
+	return 0
+}
+
+func (x *SubmitJobRequest) GetGpu() int32 {
+	if x != nil {
+		return x.Gpu
+	}
+	return 0
+}
+
+type SubmitJobResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitJobResponse) Reset() {
+	*x = SubmitJobResponse{}
+	mi := &file_proto_bastion_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitJobResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitJobResponse) ProtoMessage() {}
+
+func (x *SubmitJobResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitJobResponse.ProtoReflect.Descriptor instead.
+func (*SubmitJobResponse) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SubmitJobResponse) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+type GetJobRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetJobRequest) Reset() {
+	*x = GetJobRequest{}
+	mi := &file_proto_bastion_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobRequest) ProtoMessage() {}
+
+func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobRequest.ProtoReflect.Descriptor instead.
+func (*GetJobRequest) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetJobRequest) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+type GetJobResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	JobId           string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	UserName        string                 `protobuf:"bytes,2,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	Image           string                 `protobuf:"bytes,3,opt,name=image,proto3" json:"image,omitempty"`
+	Command         []string               `protobuf:"bytes,4,rep,name=command,proto3" json:"command,omitempty"`
+	Cpu             int32                  `protobuf:"varint,5,opt,name=cpu,proto3" json:"cpu,omitempty"`
+	Gpu             int32                  `protobuf:"varint,6,opt,name=gpu,proto3" json:"gpu,omitempty"`
+	Ram             int32                  `protobuf:"varint,7,opt,name=ram,proto3" json:"ram,omitempty"`
+	Status          string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	AssignedAgentId string                 `protobuf:"bytes,9,opt,name=assigned_agent_id,json=assignedAgentId,proto3" json:"assigned_agent_id,omitempty"`
+	Epoch           int64                  `protobuf:"varint,10,opt,name=epoch,proto3" json:"epoch,omitempty"`
+	CreatedAt       int64                  `protobuf:"varint,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetJobResponse) Reset() {
+	*x = GetJobResponse{}
+	mi := &file_proto_bastion_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobResponse) ProtoMessage() {}
+
+func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_bastion_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobResponse.ProtoReflect.Descriptor instead.
+func (*GetJobResponse) Descriptor() ([]byte, []int) {
+	return file_proto_bastion_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetJobResponse) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetCommand() []string {
+	if x != nil {
+		return x.Command
+	}
+	return nil
+}
+
+func (x *GetJobResponse) GetCpu() int32 {
+	if x != nil {
+		return x.Cpu
+	}
+	return 0
+}
+
+func (x *GetJobResponse) GetGpu() int32 {
+	if x != nil {
+		return x.Gpu
+	}
+	return 0
+}
+
+func (x *GetJobResponse) GetRam() int32 {
+	if x != nil {
+		return x.Ram
+	}
+	return 0
+}
+
+func (x *GetJobResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetAssignedAgentId() string {
+	if x != nil {
+		return x.AssignedAgentId
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetEpoch() int64 {
+	if x != nil {
+		return x.Epoch
+	}
+	return 0
+}
+
+func (x *GetJobResponse) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
 var File_proto_bastion_proto protoreflect.FileDescriptor
 
 const file_proto_bastion_proto_rawDesc = "" +
@@ -245,10 +541,37 @@ const file_proto_bastion_proto_rawDesc = "" +
 	"\x10HeartBeatRequest\x12\x19\n" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\"%\n" +
 	"\x11HeartBeatResponse\x12\x10\n" +
-	"\x03ack\x18\x01 \x01(\bR\x03ack2\xa5\x01\n" +
+	"\x03ack\x18\x01 \x01(\bR\x03ack\"\x95\x01\n" +
+	"\x10SubmitJobRequest\x12\x1b\n" +
+	"\tuser_name\x18\x01 \x01(\tR\buserName\x12\x14\n" +
+	"\x05image\x18\x02 \x01(\tR\x05image\x12\x18\n" +
+	"\acommand\x18\x03 \x03(\tR\acommand\x12\x10\n" +
+	"\x03cpu\x18\x04 \x01(\x05R\x03cpu\x12\x10\n" +
+	"\x03ram\x18\x05 \x01(\x05R\x03ram\x12\x10\n" +
+	"\x03gpu\x18\x06 \x01(\x05R\x03gpu\"*\n" +
+	"\x11SubmitJobResponse\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\"&\n" +
+	"\rGetJobRequest\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\"\xa3\x02\n" +
+	"\x0eGetJobResponse\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x1b\n" +
+	"\tuser_name\x18\x02 \x01(\tR\buserName\x12\x14\n" +
+	"\x05image\x18\x03 \x01(\tR\x05image\x12\x18\n" +
+	"\acommand\x18\x04 \x03(\tR\acommand\x12\x10\n" +
+	"\x03cpu\x18\x05 \x01(\x05R\x03cpu\x12\x10\n" +
+	"\x03gpu\x18\x06 \x01(\x05R\x03gpu\x12\x10\n" +
+	"\x03ram\x18\a \x01(\x05R\x03ram\x12\x16\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12*\n" +
+	"\x11assigned_agent_id\x18\t \x01(\tR\x0fassignedAgentId\x12\x14\n" +
+	"\x05epoch\x18\n" +
+	" \x01(\x03R\x05epoch\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\v \x01(\x03R\tcreatedAt2\xa4\x02\n" +
 	"\vCoordinator\x12N\n" +
 	"\rRegisterAgent\x12\x1d.bastion.RegisterAgentRequest\x1a\x1e.bastion.RegisterAgentResponse\x12F\n" +
-	"\tHeartBeat\x12\x19.bastion.HeartBeatRequest\x1a\x1a.bastion.HeartBeatResponse(\x010\x01B\x15Z\x13bastion/proto;protob\x06proto3"
+	"\tHeartBeat\x12\x19.bastion.HeartBeatRequest\x1a\x1a.bastion.HeartBeatResponse(\x010\x01\x12B\n" +
+	"\tSubmitJob\x12\x19.bastion.SubmitJobRequest\x1a\x1a.bastion.SubmitJobResponse\x129\n" +
+	"\x06GetJob\x12\x16.bastion.GetJobRequest\x1a\x17.bastion.GetJobResponseB\x15Z\x13bastion/proto;protob\x06proto3"
 
 var (
 	file_proto_bastion_proto_rawDescOnce sync.Once
@@ -262,20 +585,28 @@ func file_proto_bastion_proto_rawDescGZIP() []byte {
 	return file_proto_bastion_proto_rawDescData
 }
 
-var file_proto_bastion_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_proto_bastion_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_proto_bastion_proto_goTypes = []any{
 	(*RegisterAgentRequest)(nil),  // 0: bastion.RegisterAgentRequest
 	(*RegisterAgentResponse)(nil), // 1: bastion.RegisterAgentResponse
 	(*HeartBeatRequest)(nil),      // 2: bastion.HeartBeatRequest
 	(*HeartBeatResponse)(nil),     // 3: bastion.HeartBeatResponse
+	(*SubmitJobRequest)(nil),      // 4: bastion.SubmitJobRequest
+	(*SubmitJobResponse)(nil),     // 5: bastion.SubmitJobResponse
+	(*GetJobRequest)(nil),         // 6: bastion.GetJobRequest
+	(*GetJobResponse)(nil),        // 7: bastion.GetJobResponse
 }
 var file_proto_bastion_proto_depIdxs = []int32{
 	0, // 0: bastion.Coordinator.RegisterAgent:input_type -> bastion.RegisterAgentRequest
 	2, // 1: bastion.Coordinator.HeartBeat:input_type -> bastion.HeartBeatRequest
-	1, // 2: bastion.Coordinator.RegisterAgent:output_type -> bastion.RegisterAgentResponse
-	3, // 3: bastion.Coordinator.HeartBeat:output_type -> bastion.HeartBeatResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	4, // 2: bastion.Coordinator.SubmitJob:input_type -> bastion.SubmitJobRequest
+	6, // 3: bastion.Coordinator.GetJob:input_type -> bastion.GetJobRequest
+	1, // 4: bastion.Coordinator.RegisterAgent:output_type -> bastion.RegisterAgentResponse
+	3, // 5: bastion.Coordinator.HeartBeat:output_type -> bastion.HeartBeatResponse
+	5, // 6: bastion.Coordinator.SubmitJob:output_type -> bastion.SubmitJobResponse
+	7, // 7: bastion.Coordinator.GetJob:output_type -> bastion.GetJobResponse
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -292,7 +623,7 @@ func file_proto_bastion_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_bastion_proto_rawDesc), len(file_proto_bastion_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
