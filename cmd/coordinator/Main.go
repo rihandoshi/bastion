@@ -1,8 +1,8 @@
 package main
 
 import (
-	"log"
 	"bastion/internal/coordinator"
+	"log"
 )
 
 func main() {
