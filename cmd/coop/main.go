@@ -15,6 +15,7 @@ var rootCmd = &cobra.Command{
 
 func main() {
 	rootCmd.AddCommand(submitCmd)
+	rootCmd.AddCommand(statusCmd)
 	rootCmd.PersistentFlags().StringVar(
 		&coordinatorAddress,
 		"coordinator",
