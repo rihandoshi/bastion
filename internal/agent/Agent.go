@@ -1,14 +1,11 @@
 package agent
 
 import (
+	bastionrpc "bastion/internal/rpc"
+	pb "bastion/proto"
 	"context"
 	"fmt"
 	"time"
-
-	pb "bastion/proto"
-
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/credentials/insecure"
 )
 
 type Agent struct {
@@ -18,13 +15,12 @@ type Agent struct {
 	Ram     int32
 }
 
-// TODO: Move RegisterWithCoordinator into Start method that does gRPC, handling connection creation errors
 //  and then creating the protobuf client. then call registration followed by sendheartbeat
 
 func (a *Agent) Start(coordinatorAddress string) error {
 	// Create a gRPC connection to the coordinator
 	fmt.Printf("Registering agent %s with coordinator at %s\n", a.AgentId, coordinatorAddress)
-	conn, err := grpc.NewClient(coordinatorAddress, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := bastionrpc.NewClient(coordinatorAddress)
 
 	if err != nil {
 		return fmt.Errorf("failed to connect to coordinator: %v", err)
